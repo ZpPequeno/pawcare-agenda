@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawCare Agenda | Banho e Tosa</title>
+    <meta
+      name="description"
+      content="Site ficticio para portfolio: landing page com cadastro de pets e agendamento de banho e tosa."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="#inicio" aria-label="PawCare Agenda">
+          <span class="brand-mark">PC</span>
+          <span>PawCare<br />Agenda</span>
+        </a>
+
+        <div class="nav-links" aria-label="Navegacao principal">
+          <a href="#servicos">Servicos</a>
+          <a href="#agendamento">Agendamento</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <a class="button" href="#agendamento">Agendar agora</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-orb orb-one" aria-hidden="true"></div>
+        <div class="hero-orb orb-two" aria-hidden="true"></div>
+        <div class="floating-paws" aria-hidden="true">
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+          <span>●</span>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <span class="eyebrow">Projeto ficticio para portfolio</span>
+            <h1>Agendamento inteligente para banho e tosa.</h1>
+            <p>
+              Uma experiencia simples para clientes cadastrarem seus pets, escolherem o servico e
+              solicitarem um horario. Ideal para pet shops que querem organizar atendimentos sem
+              depender apenas de mensagens soltas.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button" href="#agendamento">Cadastrar pet</a>
+              <a class="button secondary" href="#agenda">Ver agenda demo</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Recursos do projeto">
+              <span><strong>HTML</strong> sem frameworks</span>
+              <span><strong>CSS</strong> responsivo</span>
+              <span><strong>JS</strong> com localStorage</span>
+            </div>
+          </div>
+
+          <aside class="hero-card reveal" aria-label="Resumo do sistema">
+            <div class="pet-illustration" aria-hidden="true">
+              <span class="pet-head"></span>
+              <span class="pet-ear left"></span>
+              <span class="pet-ear right"></span>
+              <span class="pet-eye left"></span>
+              <span class="pet-eye right"></span>
+              <span class="pet-nose"></span>
+            </div>
+            <h2>Fluxo do cliente</h2>
+            <ol>
+              <li>Cadastra tutor e pet</li>
+              <li>Escolhe servico e horario</li>
+              <li>Recebe status do pedido</li>
+            </ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="container section reveal" id="servicos">
+        <div class="section-head">
+          <span class="eyebrow">Servicos</span>
+          <h2>Pacotes pensados para um pet shop moderno</h2>
+          <p>
+            A vitrine mostra os servicos principais e conecta diretamente com o formulario de
+            agendamento.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-icon">BT</span>
+            <h3>Banho e secagem</h3>
+            <p>Atendimento para higiene, conforto e cuidado basico do pet.</p>
+            <a href="#agendamento">Agendar</a>
+          </article>
+
+          <article class="service-card featured reveal">
+            <span class="service-icon">TO</span>
+            <h3>Tosa completa</h3>
+            <p>Servico completo para pets de pequeno, medio e grande porte.</p>
+            <a href="#agendamento">Agendar</a>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-icon">SP</span>
+            <h3>Combo spa pet</h3>
+            <p>Pacote ficticio com banho, tosa higienica e finalizacao.</p>
+            <a href="#agendamento">Agendar</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section booking-section reveal" id="agendamento">
+        <div class="container booking-grid">
+          <div>
+            <span class="eyebrow">Cadastro e agendamento</span>
+            <h2>Simule um pedido de banho e tosa</h2>
+            <p>
+              Os dados ficam salvos apenas no navegador, usando localStorage. Isso deixa o projeto
+              demonstravel no GitHub Pages sem precisar de backend.
+            </p>
+
+            <div class="feature-list">
+              <span>Cadastro do tutor</span>
+              <span>Cadastro do pet</span>
+              <span>Servico e horario</span>
+              <span>Status inicial automatico</span>
+            </div>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <div class="form-row">
+              <label>
+                Nome do tutor
+                <input type="text" name="tutor" placeholder="Ex: Joao Vitor" required />
+              </label>
+
+              <label>
+                WhatsApp
+                <input type="tel" name="phone" placeholder="(51) 9XXXX-XXXX" required />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Nome do pet
+                <input type="text" name="pet" placeholder="Ex: Thor" required />
+              </label>
+
+              <label>
+                Tipo do pet
+                <select name="type" required>
+                  <option value="">Selecione</option>
+                  <option>Cachorro</option>
+                  <option>Gato</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Porte
+                <select name="size" required>
+                  <option value="">Selecione</option>
+                  <option>Pequeno</option>
+                  <option>Medio</option>
+                  <option>Grande</option>
+                </select>
+              </label>
+
+              <label>
+                Servico
+                <select name="service" required>
+                  <option value="">Selecione</option>
+                  <option>Banho e secagem</option>
+                  <option>Tosa completa</option>
+                  <option>Combo spa pet</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Data
+                <input type="date" name="date" required />
+              </label>
+
+              <label>
+                Horario
+                <input type="time" name="time" required />
+              </label>
+            </div>
+
+            <label>
+              Observacoes
+              <textarea
+                name="notes"
+                rows="4"
+                placeholder="Ex: pet ansioso, preferencia de horario, cuidados especiais..."
+              ></textarea>
+            </label>
+
+            <button class="button full" type="submit">Salvar agendamento</button>
+            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="container section reveal" id="agenda">
+        <div class="section-head agenda-head">
+          <div>
+            <span class="eyebrow">Painel demo</span>
+            <h2>Agendamentos cadastrados</h2>
+            <p>Use os filtros para simular uma visao administrativa simples.</p>
+          </div>
+
+          <div class="agenda-actions">
+            <select id="statusFilter" aria-label="Filtrar por status">
+              <option value="todos">Todos</option>
+              <option value="Pendente">Pendentes</option>
+              <option value="Confirmado">Confirmados</option>
+              <option value="Concluido">Concluidos</option>
+            </select>
+            <button class="button secondary" id="clearButton" type="button">Limpar demo</button>
+          </div>
+        </div>
+
+        <div class="appointments" id="appointmentsList"></div>
+      </section>
+
+      <section class="contact-section reveal" id="contato">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">Contato ficticio</span>
+            <h2>PawCare Agenda</h2>
+            <p>
+              Rua Exemplo, 123 - Porto Alegre/RS<br />
+              WhatsApp: (51) 9XXXX-XXXX<br />
+              Segunda a sabado, das 9h as 18h
+            </p>
+          </div>
+
+          <div class="portfolio-note">
+            <strong>Nota de portfolio</strong>
+            <p>
+              Projeto ficticio criado para demonstrar habilidades em HTML, CSS, JavaScript,
+              responsividade, formularios, manipulacao de DOM e persistencia local.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PawCare Agenda - Projeto ficticio para portfolio</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
