@@ -2,6 +2,8 @@
 
 Site ficticio para portfolio no GitHub, criado como uma landing page com prototipo funcional de agendamento para banho e tosa.
 
+![Print do site funcionando](docs/print.png)
+
 **Demo:** https://zppequeno.github.io/pawcare-agenda/
 
 ## Objetivo
