@@ -2,6 +2,8 @@
 
 Site ficticio para portfolio no GitHub, criado como uma landing page com prototipo funcional de agendamento para banho e tosa.
 
+**Demo:** https://zppequeno.github.io/pawcare-agenda/
+
 ## Objetivo
 
 O projeto simula uma solucao para pet shops que desejam organizar pedidos de banho e tosa. O usuario pode preencher dados do tutor, cadastrar informacoes do pet, escolher servico, data e horario. Os agendamentos aparecem em um painel demo com filtro por status.
@@ -15,7 +17,10 @@ O projeto simula uma solucao para pet shops que desejam organizar pedidos de ban
 - Lista de agendamentos cadastrados
 - Filtro por status
 - Alteracao de status para confirmado ou concluido
-- Persistencia com `localStorage`
+- Exclusao de agendamento individual
+- Validacao de data: nao permite agendar no passado
+- Persistencia com `localStorage` (dados corrompidos sao descartados e a demo e restaurada)
+- Protecao contra XSS: dados digitados sao exibidos como texto, nao como HTML
 
 ## Tecnologias
 
@@ -37,6 +42,8 @@ pawcare-agenda/
 ├── index.html
 ├── styles.css
 ├── script.js
+├── LICENSE
+├── .gitignore
 └── README.md
 ```
 
