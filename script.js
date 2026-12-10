@@ -5,6 +5,7 @@ const appointmentsList = document.querySelector("#appointmentsList");
 const formFeedback = document.querySelector("#formFeedback");
 const statusFilter = document.querySelector("#statusFilter");
 const clearButton = document.querySelector("#clearButton");
+const dateInput = document.querySelector('#bookingForm input[name="date"]');
 const revealItems = document.querySelectorAll(".reveal");
 
 const demoAppointments = [
@@ -42,6 +43,39 @@ function getFutureDate(days) {
   return date.toISOString().split("T")[0];
 }
 
+// Data de hoje no fuso local (evita o deslocamento de um dia do toISOString, que usa UTC).
+function getTodayLocal() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+// Escapa texto digitado pelo usuario antes de interpolar no HTML,
+// para que marcacoes como <script> sejam exibidas como texto e nao executadas.
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function isValidAppointment(appointment) {
+  return (
+    appointment &&
+    typeof appointment === "object" &&
+    typeof appointment.id === "string" &&
+    typeof appointment.pet === "string" &&
+    typeof appointment.tutor === "string" &&
+    typeof appointment.date === "string" &&
+    typeof appointment.time === "string" &&
+    typeof appointment.status === "string"
+  );
+}
+
 function loadAppointments() {
   const saved = localStorage.getItem(STORAGE_KEY);
 
@@ -50,7 +84,20 @@ function loadAppointments() {
     return demoAppointments;
   }
 
-  return JSON.parse(saved);
+  try {
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed) || !parsed.every(isValidAppointment)) {
+      throw new Error("Dados salvos em formato invalido.");
+    }
+
+    return parsed;
+  } catch {
+    // localStorage corrompido ou em formato invalido: descarta e recomeca com a demo.
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(demoAppointments));
+    return demoAppointments;
+  }
 }
 
 function saveAppointments(appointments) {
@@ -58,7 +105,9 @@ function saveAppointments(appointments) {
 }
 
 function formatDate(dateValue) {
-  const [year, month, day] = dateValue.split("-");
+  const parts = String(dateValue ?? "").split("-");
+  if (parts.length !== 3) return String(dateValue ?? "");
+  const [year, month, day] = parts;
   return `${day}/${month}/${year}`;
 }
 
@@ -86,37 +135,46 @@ function renderAppointments() {
         <article class="appointment-card">
           <div class="appointment-top">
             <div>
-              <h3>${appointment.pet}</h3>
-              <p>${appointment.service}</p>
+              <h3>${escapeHtml(appointment.pet)}</h3>
+              <p>${escapeHtml(appointment.service)}</p>
             </div>
-            <span class="status">${appointment.status}</span>
+            <span class="status">${escapeHtml(appointment.status)}</span>
           </div>
 
           <dl>
             <div>
               <dt>Tutor</dt>
-              <dd>${appointment.tutor}</dd>
+              <dd>${escapeHtml(appointment.tutor)}</dd>
             </div>
             <div>
               <dt>Pet</dt>
-              <dd>${appointment.type} - ${appointment.size}</dd>
+              <dd>${escapeHtml(appointment.type)} - ${escapeHtml(appointment.size)}</dd>
             </div>
             <div>
               <dt>Data</dt>
-              <dd>${formatDate(appointment.date)} as ${appointment.time}</dd>
+              <dd>${escapeHtml(formatDate(appointment.date))} as ${escapeHtml(appointment.time)}</dd>
             </div>
             <div>
               <dt>Contato</dt>
-              <dd>${appointment.phone}</dd>
+              <dd>${escapeHtml(appointment.phone)}</dd>
             </div>
           </dl>
 
+          ${
+            appointment.notes
+              ? `<p class="appointment-notes">${escapeHtml(appointment.notes)}</p>`
+              : ""
+          }
+
           <div class="card-actions">
-            <button class="small-button" data-action="confirm" data-id="${appointment.id}">
+            <button class="small-button" data-action="confirm" data-id="${escapeHtml(appointment.id)}">
               Confirmar
             </button>
-            <button class="small-button" data-action="finish" data-id="${appointment.id}">
+            <button class="small-button" data-action="finish" data-id="${escapeHtml(appointment.id)}">
               Concluir
+            </button>
+            <button class="small-button danger" data-action="delete" data-id="${escapeHtml(appointment.id)}">
+              Excluir
             </button>
           </div>
         </article>
@@ -124,6 +182,9 @@ function renderAppointments() {
     )
     .join("");
 }
+
+// Impede agendamento no passado: o calendario nao oferece datas anteriores a hoje.
+dateInput.min = getTodayLocal();
 
 bookingForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -143,11 +204,17 @@ bookingForm.addEventListener("submit", (event) => {
     status: "Pendente",
   };
 
+  if (!newAppointment.date || newAppointment.date < getTodayLocal()) {
+    formFeedback.textContent = "Escolha uma data de hoje em diante para agendar.";
+    return;
+  }
+
   const appointments = loadAppointments();
   appointments.unshift(newAppointment);
   saveAppointments(appointments);
 
   bookingForm.reset();
+  dateInput.min = getTodayLocal();
   formFeedback.textContent = "Agendamento salvo com sucesso na demo.";
   renderAppointments();
   document.querySelector("#agenda").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -159,6 +226,13 @@ appointmentsList.addEventListener("click", (event) => {
   if (!button) return;
 
   const appointments = loadAppointments();
+
+  if (button.dataset.action === "delete") {
+    saveAppointments(appointments.filter((appointment) => appointment.id !== button.dataset.id));
+    renderAppointments();
+    return;
+  }
+
   const updatedAppointments = appointments.map((appointment) => {
     if (appointment.id !== button.dataset.id) return appointment;
 

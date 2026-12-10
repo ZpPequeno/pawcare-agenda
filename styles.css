@@ -710,6 +710,21 @@ textarea:focus {
   transform: translateY(-2px);
 }
 
+.small-button.danger {
+  color: #b91c1c;
+}
+
+.small-button.danger:hover {
+  background: #b91c1c;
+  color: white;
+}
+
+.appointment-notes {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   border: 1px dashed var(--line);
